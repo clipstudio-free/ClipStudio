@@ -1,0 +1,80 @@
+ClipStudio V15 — Complete / AI Studio, Voice Studio, Media Preview
+======================================================
+هذه الحزمة تعدل واجهة V14 وتضيف طابوراً واحداً لأدوات Creative V14 وAI Studio.
+لا تستبدل server.py أو ملفات SEO/AdSense أو بيئة Music Finder أو طوابير التحميل القديمة.
+محرك AI Studio هو Diffusers محلي، Stable Diffusion 1.5 + AnimateDiff، وليس ComfyUI.
+اخترنا محركاً أصغر لتقليل إعدادات Windows، لكن لا نضمن ملاءمته دون اختبار GPU.
+
+1. قبل كل شيء
+- احتفظ بنسخة احتياطية من src/main.js وsrc/creative-tools.js وbackend/creative_tools.py.
+- أوقف Backend أثناء نسخ الملفات أو اختبار GPU. لا توقفه أثناء طلبات نشطة.
+- لا تنشر ملفات backend أو النماذج أو ملف studio_access.json على Cloudflare.
+- أغلق تبويبات Edge والبرامج الثقيلة. GPU 6GB وRAM 16GB؛ الفيديو تجريبي وقد يفشل.
+- يلزم Python 3.12 وFFmpeg وNVIDIA CUDA driver حديث؛ وفر مساحة SSD لا تقل عن 20GB قبل التثبيت.
+
+2. الحاسوب Windows
+- انسخ محتويات backend في هذه الحزمة إلى مجلد backend الحالي الذي يوجد فيه server.py.
+- استبدل creative_tools.py؛ لا تستبدل server.py. سجل V14 الموجود يستورد النسخة الجديدة تلقائياً.
+- شغل SETUP_STUDIO_V15.bat. ينشئ بيئة .studio-venv مستقلة وينزل المكتبات والأوزان.
+- هذه الحزمة تشمل ملفات V14 المطلوبة. شغل SETUP_CREATIVE_V14.bat ثم SETUP_VOICE_V15.bat قبل إعداد Studio. لا تحذف بيئة التحميل أو الموسيقى.
+- اختبر قبل فتح AI Studio للجمهور: TEST_STUDIO_V15.bat، والسيرفر متوقف.
+  سينتج صورة في backend/studio_test/image/result.png ثم يسألك عن اختبار الفيديو.
+  الفيديو في backend/studio_test/video/result.mp4 إذا نجح.
+- شغل Backend بالطريقة المعتادة (عملية واحدة فقط، لا uvicorn workers متعددين).
+
+3. GitHub/Cloudflare
+ارفع هذه الملفات إلى نفس مساراتها، لا ترفع ZIP نفسه:
+ src/main.js
+ src/creative-tools.js
+ src/ai-studio.js
+ src/ai-studio.css
+ src/creative-tools.css
+ src/media-preview.js
+ src/media-preview.css
+ public/tool-art/ (16 SVG files)
+لا تحذف public/media أو باقي ملفات المشروع. انتظر اكتمال نشر Cloudflare.
+
+4. فتح AI Studio للاختبار الشخصي
+- ادخل ClipStudio ثم AI Studio. قسم AI Studio beta access يعرض Account ID لحسابك.
+- على حاسوبك فقط، انسخ backend/studio_access.example.json إلى studio_access.json.
+- افتح الملف وضع Account ID بدل YOUR_SUPABASE_USER_UUID. مثال بنية الملف:
+  {"allowed_users":["YOUR_SUPABASE_USER_UUID"],"video_enabled":true}
+- يمكنك إضافة IDs لحسابات الاختبار. video_enabled:false يعطل الفيديو إذا لم ينجح الاختبار.
+- لا ترفع هذا الملف إلى GitHub. التحقق من الحساب يتم في السيرفر.
+- هذا الإصدار اختبار خاص، وليس خدمة عامة جاهزة للتوليد المفتوح. قبل فتحه للجميع
+  يلزم مراجعة تراخيص النماذج، سياسة استخدام ومراجعة المحتوى، واختبار الأداء والأمان.
+  Stable Diffusion يتضمن مرشح صور، ولا يوجد في AnimateDiff مرشح فيديو كامل.
+
+5. الاستعمال
+- من AI Studio اكتب وصفاً (حتى 500 حرف؛ الإنجليزية أفضل مع هذه النماذج).
+- زر + يضيف مرجعاً واحداً (صورة أو فيديو حتى 30MB). اختر Image أو Video.
+- Image: بدون مرجع text-to-image؛ مع صورة img2img. Video: بدون مرجع text-to-video؛
+  مع صورة أو فيديو diffusion على 16 إطاراً (فيديو المرجع أول ثانيتين فقط).
+- الفيديو 2 ثانية صامت 8fps، دقة 320x320 أو 216x384 أو 384x216. ليس تحريكاً شكلياً فقط،
+  لكن جودة الحركة والاحتفاظ بالهوية غير مضمونة. لا توجد دبلجة/صوت توليدي.
+- الصور 512x512 أو 360x640 أو 640x360. المقاسات 1:1 و9:16 و16:9.
+- Use as reference يعيد استعمال نتيجة سابقة مع برومبت جديد؛ ليست محادثة LLM تفهم السياق.
+- النتائج تظهر داخل المحادثة مع Download. New Chat بزر القلم يبدأ محادثة منفصلة. توجد قائمة My Creations للنتائج، وProcessing Queue للطلبات النشطة، وبحث في أسماء المحادثات والبرومبتات. يمكن تغيير الاسم أو حذف المحادثة وملفاتها من قائمة ⋯، ولا يمكن حذفها أثناء عمل طلباتها أو تنزيلها.
+- عند إعادة فتح الصفحة تظهر الطلبات المرتبطة بالحساب أثناء تشغيل السيرفر.
+
+6. Queue
+FIFO مشترك بين 8 أدوات V14 وAI Studio؛ عامل معالجة واحد، 8 طلبات نشطة/منتظرة كحد أقصى،
+و2 لكل حساب. الطلب الزائد يُرفض برسالة واضحة. يوجد ترتيب فعلي وعدد طلبات قبلك.
+التقدير التقريبي لا يظهر قبل 3 عمليات ناجحة؛ يعتمد على متوسط مدة العمليات السابقة.
+يمكن إلغاء الطلب قبل بدء المعالجة، وليس أثناء التوليد. لا يوجد بريد/Push notification.
+الطوابير القديمة (YouTube/Shorts/Playlist) لم تتغير؛ لا يوجد ضمان عدم التنافس على RAM/CPU معها.
+الطلبات والنتائج في ذاكرة السيرفر، إعادة تشغيله تمسح الطلبات القديمة. تنزيل النتائج خلال 24 ساعة
+للـAI Studio وساعة للأدوات V14. لا يوجد تخزين دائم أو استئناف بعد إعادة تشغيل السيرفر.
+
+7. الاختبارات التي تمت قبل تسليم الحزمة
+- فحص syntax JavaScript/Python وXML للـ16 صورة SVG.
+- اختبار FastAPI للطابور والملكية والإلغاء وإعادة استعمال المرجع مع عامل AI تجريبي mock.
+- تحويل WAV إلى MP3 حقيقي عبر طابور V15 باستخدام عامل V14 وFFmpeg.
+- لم يتم تثبيت/تشغيل CUDA أو تنزيل الأوزان أو اختبار التوليد الحقيقي على RTX 4050.
+- لم يتم اختبار الواجهة على Cloudflare أو متصفحك الفعلي.
+
+روابط المحركات:
+https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5
+https://huggingface.co/guoyww/animatediff-motion-adapter-v1-5-2
+https://github.com/guoyww/AnimateDiff
+https://huggingface.co/docs/diffusers/v0.35.1/api/pipelines/animatediff
