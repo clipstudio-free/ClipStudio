@@ -1,5 +1,5 @@
 // First-visit tour, scoped to the current browser and account.
-export function mountTour({user,lang,page}) {
+export function mountTour({user,lang,page,manualOnly=false}) {
  const key='clipstudio-tour-v13-'+(user?.id||'guest');
  const root=document.querySelector('#app')||document.body;
  const translations={en:['Welcome to ClipStudio','Workspace','Projects','Tools','Manage','Discover the studio','Choose a creative tool to begin.','Find your saved projects here.','Explore video, audio and download tools.','Access settings and support.','Back','Next','Skip','Done','Replay tour'],fr:['Bienvenue sur ClipStudio','Espace de travail','Projets','Outils','Gestion','Découvrez le studio','Choisissez un outil pour commencer.','Retrouvez vos projets enregistrés.','Explorez les outils vidéo, audio et téléchargement.','Accédez aux réglages et à l’assistance.','Retour','Suivant','Passer','Terminer','Revoir le guide'],ar:['مرحباً بك في ClipStudio','مساحة العمل','المشاريع','الأدوات','الإدارة','اكتشف الاستوديو','اختر أداة إبداعية للبدء.','اعثر على مشاريعك المحفوظة هنا.','استكشف أدوات الفيديو والصوت والتحميل.','ادخل إلى الإعدادات والدعم.','السابق','التالي','تخطي','تم','إعادة الشرح']};
@@ -16,5 +16,5 @@ export function mountTour({user,lang,page}) {
  d.addEventListener('cancel',e=>{e.preventDefault();finish()});d.showModal();draw();}
  replay.onclick=start;
  let seen=false;try{seen=localStorage.getItem(key)==='1'}catch{};
- if(!seen&&((user&&['home','dashboard'].includes(page))||(!user&&['home','welcome'].includes(page))))start();
+ if(!manualOnly&&!seen&&((user&&['home','dashboard'].includes(page))||(!user&&['home','welcome'].includes(page))))start();
 }
