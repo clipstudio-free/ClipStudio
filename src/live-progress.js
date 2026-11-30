@@ -11,7 +11,7 @@ export function makeProgress(anchor){
   if(valid)last=Math.max(0,Math.min(state==='done'?100:99,Math.round(percent)));
   else if(!['error','cancelled'].includes(state))last=null;
   if(state==='done')last=100;
-  num.textContent=last===null?'…':last+'%';ring.style.setProperty('--progress',`${last??0}%`);
+  num.textContent=last===null?'…':last+'%';title.dataset.percent=num.textContent;ring.style.setProperty('--progress',`${last??0}%`);
   ring.classList.toggle('indeterminate',last===null&&!['error','cancelled'].includes(state));
   if(last===null){ring.removeAttribute('aria-valuenow');bar.removeAttribute('value');}else{ring.setAttribute('aria-valuenow',String(last));bar.value=last;}
   title.textContent=stage;note.textContent=state==='queued'?'Starts automatically when a worker is available.':state==='error'||state==='cancelled'?'Request stopped.':state==='done'?'Completed':basis||'Progress not reported by the engine yet.';
