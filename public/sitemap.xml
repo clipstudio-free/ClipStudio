@@ -1,8 +1,39 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://clipstudio.me/</loc></url>
-  <url><loc>https://clipstudio.me/privacy-policy</loc></url>
-  <url><loc>https://clipstudio.me/terms-of-service</loc></url>
-  <url><loc>https://clipstudio.me/contact</loc></url>
-  <url><loc>https://clipstudio.me/how-it-works</loc></url>
+  <url>
+    <loc>https://clipstudio.me/</loc>
+  </url>
+  <url>
+    <loc>https://clipstudio.me/privacy-policy</loc>
+  </url>
+  <url>
+    <loc>https://clipstudio.me/terms-of-service</loc>
+  </url>
+  <url>
+    <loc>https://clipstudio.me/contact</loc>
+  </url>
+  <url>
+    <loc>https://clipstudio.me/how-it-works</loc>
+  </url>
+  <url>
+    <loc>https://clipstudio.me/guides/</loc>
+  </url>
+  <url>
+    <loc>https://clipstudio.me/guides/ai-shorts/</loc>
+  </url>
+  <url>
+    <loc>https://clipstudio.me/guides/ai-studio/</loc>
+  </url>
+  <url>
+    <loc>https://clipstudio.me/guides/cloud-projects/</loc>
+  </url>
+  <url>
+    <loc>https://clipstudio.me/guides/media-download/</loc>
+  </url>
+  <url>
+    <loc>https://clipstudio.me/guides/music-finder/</loc>
+  </url>
+  <url>
+    <loc>https://clipstudio.me/guides/video-editor/</loc>
+  </url>
 </urlset>
