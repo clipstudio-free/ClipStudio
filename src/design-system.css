@@ -1,0 +1,19 @@
+/* ClipStudio Design Update — #ff6b35 / #0a0a0a / #00d8ff & Responsive */
+:root {
+  --brand-orange: #ff6b35;
+  --brand-black: #0a0a0a;
+  --brand-blue: #00d8ff;
+}
+.cs27-top .brand .logo-word span,
+.btn.primary {
+  accent-color: #ff6b35;
+}
+canvas, img, video {
+  max-width: 100%;
+}
+@media (max-width: 768px) {
+  .cs27-top nav {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+}

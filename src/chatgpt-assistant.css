@@ -1,0 +1,64 @@
+.cs-assistant-card {
+  border: 1px solid rgba(10, 10, 10, 0.14);
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.cs-assistant-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.cs-assistant-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: rgba(0, 216, 255, 0.14);
+  color: #007791;
+  border: 1px solid rgba(0, 216, 255, 0.35);
+}
+.cs-assistant-log {
+  min-height: 84px;
+  max-height: 200px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.cs-assistant-bubble {
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+.cs-assistant-bubble.is-user {
+  align-self: flex-end;
+  background: #ff6b35;
+  color: #ffffff;
+}
+.cs-assistant-bubble.is-status {
+  align-self: flex-start;
+  background: rgba(10, 10, 10, 0.06);
+}
+.cs-assistant-form {
+  display: flex;
+  gap: 8px;
+}
+.cs-assistant-form input {
+  flex: 1;
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(10, 10, 10, 0.2);
+}
+.cs-assistant-form button {
+  padding: 9px 16px;
+  border-radius: 8px;
+  border: none;
+  background: #ff6b35;
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+}
