@@ -28,7 +28,7 @@ import './ease-v22.css';
 import './atelier-v25.css';
 import './canvas-v27.css';
 import {isPlaylistUrl,shortsProgress} from './logic-v25.js';
-
+import { askSupportAgent } from './support-agent.js';
 const endpoint=(import.meta.env.VITE_SUPABASE_URL||'').trim();
 const apiKey=(import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY||'').trim();
 const configured=/^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/i.test(endpoint) && (apiKey.startsWith('sb_publishable_') || apiKey.startsWith('eyJ')) && !apiKey.includes('YOUR_');
