@@ -28,7 +28,10 @@ const SUPPORT_KNOWLEDGE = [
 
 export function askSupportAgent(message, lang = 'en', context = {}) {
   const clean = String(message || '').trim();
-  const locale = ['en', 'fr', 'ar'].includes(lang) ? lang : 'en';
+  const normalizedLang = String(lang || 'en').trim().toLowerCase().slice(0, 2);
+  const locale = ['en', 'fr', 'ar'].includes(normalizedLang) ? normalizedLang : 'en';
+  const page = context?.page || 'unknown';
+
   if (!clean) {
     return {
       reply: locale === 'ar' ? 'اكتب وصف المشكلة التي تواجهها في ClipStudio وسأساعدك.' :
@@ -38,6 +41,7 @@ export function askSupportAgent(message, lang = 'en', context = {}) {
       ticketSent: false
     };
   }
+
   const lower = clean.toLowerCase();
   for (const item of SUPPORT_KNOWLEDGE) {
     if (item.keys.some((k) => lower.includes(k))) {
@@ -45,19 +49,21 @@ export function askSupportAgent(message, lang = 'en', context = {}) {
         reply: item.reply[locale],
         escalateTo: 'support@clipstudio.me',
         ticketSent: false,
-        summary: { issue: clean, page: context.page || 'unknown' }
+        summary: { issue: clean, page }
       };
     }
   }
+
   const fallback = {
     en: `I want to give you accurate help on "${clean}", though I don't have a verified automated fix for this exact case yet. You can reach human support at support@clipstudio.me with this summary (no ticket was auto-submitted).`,
     fr: `Je souhaite vous aider précisément sur "${clean}", mais je n’ai pas encore de solution validée pour ce cas exact. Vous pouvez contacter le support humain à support@clipstudio.me avec ce résumé (aucun ticket n’a été envoyé automatiquement).`,
     ar: `أرغب بمساعدتك بدقة بخصوص "${clean}"، لكن لا يتوفر لدي حل مؤكد لهذه الحالة تحديداً بعد. يمكنك التواصل مع الدعم البشري عبر support@clipstudio.me بهذا الملخص (لم يتم إرسال تذكرة تلقائياً).`
   };
+
   return {
     reply: fallback[locale],
     escalateTo: 'support@clipstudio.me',
     ticketSent: false,
-    summary: { issue: clean, page: context.page || 'unknown' }
+    summary: { issue: clean, page }
   };
 }
