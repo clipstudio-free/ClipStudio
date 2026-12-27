@@ -77,7 +77,7 @@ export function createSecurityCenterView(options = {}) {
   };
 
   const t = labels[lang] || labels.en;
-  const hasOverview = overview && typeof overview === 'object';
+  const hasOverview = overview && typeof overview === 'object' && !Array.isArray(overview) && Object.keys(overview).length > 0;
 
   const entries = hasOverview
     ? Object.entries(overview).map(([key, value]) => {
